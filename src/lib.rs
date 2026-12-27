@@ -32,6 +32,7 @@
 //! assert_eq!(Law::new(1.5, 5.5).constant(), 7.0);
 //! ```
 
+#![doc = include_str!("../README.md")]
 use std::collections::HashMap;
 use std::fmt;
 
