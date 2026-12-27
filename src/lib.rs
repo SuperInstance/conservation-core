@@ -33,6 +33,7 @@
 //! ```
 
 #![doc = include_str!("../README.md")]
+#![forbid(unsafe_code)]
 use std::collections::HashMap;
 use std::fmt;
 
@@ -434,6 +435,13 @@ pub mod entropy {
     pub fn participation(x: &[f64]) -> f64 {
         let abs: Vec<f64> = x.iter().map(|v| v.abs()).collect();
         shannon(&abs)
+    }
+}
+
+impl Ledger {
+    /// Lego stud: worst conservation error vs `before` (0.0 = conserved).
+    pub fn max_constraint_error(&self, before: &Snapshot) -> f64 {
+        self.audit(before, 0.0).drift.abs()
     }
 }
 
