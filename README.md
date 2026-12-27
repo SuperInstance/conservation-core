@@ -155,6 +155,22 @@ and the graph, which is a programming error, not data.
 - Golub, G. H. & Van Loan, C. F. (2013). *Matrix Computations*, 4th ed.
   Johns Hopkins. (Cyclic Jacobi eigensolver.)
 
+## Not this? Look next
+
+- Need sheaf/connection Laplacians, exact heat flow e^(−tL), cohomology (ker L)? Use [coboundary-core](https://github.com/SuperInstance/coboundary-core) — this crate's graph Laplacian is its scalar-stalk case, diffusion here is explicit Euler only (respect dt < 2/λ_max).
+- Need to *optimise* under a conserved total (projected gradient flow)? Use [si-gradient-flow](https://github.com/SuperInstance/si-gradient-flow); this crate declares/audits budgets (`Ledger`, `Law`, `Floor`), it does not descend an objective.
+- Need a certified spectral-gap enclosure? Use [certified-spectral-gap](https://github.com/SuperInstance/certified-spectral-gap); `spectral_gap` here is a dense O(n³) Jacobi reading, not a residual certificate. Negative edge weights are assumed away, not checked.
+
+## Goes with
+
+Recipe: declare budget in `Ledger` → transforms move amounts → `Audit` reports drift against your tolerance; graph diffusion conserves total by construction, gap prices mixing. Companions: [entropy-codec](https://github.com/SuperInstance/entropy-codec) (entropy as a budget, redundancy R=L−H), [deadband-primitive](https://github.com/SuperInstance/deadband-primitive) (emit only on ≥width budget moves, bounded events), [flux-vm-core](https://github.com/SuperInstance/flux-vm-core) (fuel_used + fuel_remaining = budget, same conserved-ledger pattern). Errors are typed `LedgerError`; `Graph::diffuse` panics only on state/graph length mismatch.
+
+## Help improve / expand
+
+- Sparse diffusion/gap for 10⁵-vertex graphs (Lanczos/LOBPCG) keeping the conservation-by-construction property: done when total drift stays at rounding level in tests at stated n.
+- Checked nonnegativity of weights (currently assumed): return a `LedgerError` variant, name it in docs.
+- Exact/fixed-point audit mode: state the arithmetic; f64 tolerance audits must not be silently replaced.
+
 ## Related
 
 - [coboundary-core](https://github.com/SuperInstance/coboundary-core) — the
