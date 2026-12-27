@@ -1,0 +1,14 @@
+[package]
+name = "conservation-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "One conservation core: declare a budget, run transforms, audit the drift — ledger, two-term law, graph diffusion, spectral gap, entropy"
+repository = "https://github.com/SuperInstance/conservation-core"
+homepage = "https://github.com/SuperInstance/conservation-core"
+documentation = "https://docs.rs/conservation-core"
+readme = "README.md"
+keywords = ["conservation", "ledger", "spectral", "entropy", "diffusion"]
+categories = ["mathematics", "science"]
+
+[dependencies]
