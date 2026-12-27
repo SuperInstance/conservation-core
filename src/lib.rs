@@ -370,7 +370,7 @@ pub fn jacobi_eigenvalues(matrix: &[f64], n: usize) -> Vec<f64> {
         }
     }
     let mut ev: Vec<f64> = (0..n).map(|i| a[i * n + i]).collect();
-    ev.sort_by(|x, y| x.partial_cmp(y).unwrap());
+    ev.sort_by(|x, y| x.partial_cmp(y).unwrap_or(std::cmp::Ordering::Equal));
     ev
 }
 

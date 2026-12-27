@@ -47,3 +47,8 @@ gap 0.0001505963, cycle-256 0.0006023626, complete-128 exactly 128
 exactly 16 bits (edge-conservation 0.2.0).
 
 MIT. Zero dependencies.
+
+## Related
+
+- [coboundary-core](https://github.com/SuperInstance/coboundary-core) — the Laplacian/diffusion operator this ledger's diffusion reading runs on
+- [entropy-codec](https://github.com/SuperInstance/entropy-codec) — entropy treated as a budget, codecs as transforms
